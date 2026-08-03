@@ -1,16 +1,16 @@
-# Contributing
+# Contribuciones
 
-Thanks for contributing to Polivalent Media Downloader.
+Gracias por contribuir a Polivalent Media Downloader.
 
-## Project boundaries
+## Límites del proyecto
 
-Keep the service limited to authorized public media. Do not remove or weaken the platform allowlist, authentication, one-time download behavior, temporary-storage cleanup, SSRF safeguards, or other security controls without documenting and testing the change.
+Mantené el servicio limitado a contenido público autorizado. No elimines ni debilites la lista permitida de plataformas, autenticación, descargas de un solo uso, limpieza de almacenamiento temporal, protecciones SSRF u otros controles de seguridad sin documentar y probar el cambio.
 
-## Before opening a pull request
+## Antes de abrir un pull request
 
-1. Never commit passwords, cookies, tokens, downloaded media, or `.env` files.
-2. Keep changes small and update the README when setup, deployment, or behavior changes.
-3. Run the checks documented in the README:
+1. Nunca subas contraseñas, cookies, tokens, contenido descargado ni archivos `.env`.
+2. Mantené los cambios acotados y actualizá el README si cambia la instalación, el despliegue o el comportamiento.
+3. Ejecutá las verificaciones documentadas en el README:
 
    ```bash
    python3 -m compileall -q backend
@@ -18,4 +18,4 @@ Keep the service limited to authorized public media. Do not remove or weaken the
    cd frontend && npm ci && npm run check && npm run build
    ```
 
-4. Explain the change, tests run, and any security implications in the pull request.
+4. Explicá el cambio, las pruebas ejecutadas y cualquier implicancia de seguridad en el pull request.

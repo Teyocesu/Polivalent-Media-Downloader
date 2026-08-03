@@ -1,5 +1,5 @@
-# Security policy
+# Política de seguridad
 
-Please report vulnerabilities privately to the repository owner through GitHub instead of creating a public issue. Do not include secrets, cookies, tokens, or links to private media in a report.
+Reportá vulnerabilidades de forma privada al propietario del repositorio a través de GitHub en lugar de crear un issue público. No incluyas secretos, cookies, tokens ni enlaces a contenido privado en el reporte.
 
-Useful reports include the affected commit, reproduction steps, impact, and a suggested mitigation. Issues involving authentication, URL validation, SSRF, file handling, temporary storage, or dependency updates are especially welcome.
+Un reporte útil incluye el commit afectado, pasos de reproducción, impacto y una mitigación sugerida. Son especialmente bienvenidos los reportes relacionados con autenticación, validación de URL, SSRF, manejo de archivos, almacenamiento temporal o actualización de dependencias.
