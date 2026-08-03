@@ -272,3 +272,7 @@ curl -f http://127.0.0.1:8000/health
 - El timeout de aplicación se controla antes, después y durante el progreso de yt-dlp. Una operación nativa de ffmpeg o red que no emita callbacks puede demorar en responder a la cancelación hasta que finalice su timeout interno.
 
 No existe garantía de que un extractor externo continúe funcionando después de cambios de la plataforma. Actualizá yt-dlp y conservá mensajes de error seguros, sin desactivar las barreras legales o de red.
+
+## Licencia
+
+Distribuido bajo la [licencia MIT](LICENSE).
