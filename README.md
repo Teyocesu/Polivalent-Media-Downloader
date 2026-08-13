@@ -37,8 +37,8 @@ Copiá `.env.example` a `.env` y reemplazá los valores de ejemplo.
 
 | Variable | Default | Uso |
 | --- | --- | --- |
-| `APP_PASSWORD` | sólo local: contraseña de desarrollo | Obligatoria en producción. Usá una contraseña aleatoria y larga. |
-| `APP_SECRET_KEY` | `APP_PASSWORD` | Clave para firmar sesiones. En producción conviene una clave aleatoria distinta de al menos 32 bytes. |
+| `APP_PASSWORD` | sólo local: contraseña de desarrollo | Obligatoria en producción. Usá una contraseña aleatoria y larga. Los valores públicos/de ejemplo se rechazan en producción. |
+| `APP_SECRET_KEY` | sólo local: `APP_PASSWORD` | Clave para firmar sesiones. En producción es obligatoria, debe ser distinta de `APP_PASSWORD`, no puede usar valores públicos/de ejemplo y debe tener al menos 32 bytes. |
 | `SESSION_TTL_SECONDS` | `86400` | Duración de la sesión. |
 | `MAX_FILE_MB` | `500` | Tamaño máximo estimado y final. |
 | `DOWNLOAD_TTL_MINUTES` | `15` | Antigüedad máxima de jobs y temporales. |
@@ -52,11 +52,13 @@ Copiá `.env.example` a `.env` y reemplazá los valores de ejemplo.
 | `YOUTUBE_COOKIES_PATH` | vacío | Ruta del archivo Netscape en runtime. |
 | `YOUTUBE_COOKIES_FROM_BROWSER` | `none` | Sólo desarrollo local: `chrome`, `firefox`, `safari`, `edge` o `brave`. Se ignora en producción. |
 
+En producción la validación es fail-closed: si falta `APP_SECRET_KEY`, coincide con `APP_PASSWORD`, conserva un valor de ejemplo o tiene menos de 32 bytes, la aplicación no inicia. Esto evita desplegar accidentalmente una clave de firma predecible con la que podrían fabricarse sesiones Bearer válidas. La argumentación completa está documentada en [SECURITY.md](SECURITY.md).
+
 Configuración recomendada para Render:
 
 ```text
 APP_PASSWORD=<contraseña-aleatoria-larga>
-APP_SECRET_KEY=<otra-clave-aleatoria-larga>
+APP_SECRET_KEY=<otra-clave-aleatoria-larga-de-al-menos-32-bytes>
 SESSION_TTL_SECONDS=86400
 MAX_FILE_MB=500
 DOWNLOAD_TTL_MINUTES=15
