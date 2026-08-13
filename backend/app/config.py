@@ -27,6 +27,17 @@ DEFAULT_ALLOWED_DOMAINS = {
     "www.twitter.com",
 }
 
+INSECURE_EXAMPLE_PASSWORDS = {
+    "dev-password-change-me",
+    "cambia-esta-contrasena",
+}
+INSECURE_EXAMPLE_TOKEN_SECRETS = {
+    "dev-password-change-me",
+    "cambia-esta-contrasena",
+    "cambia-esta-clave-para-firmar-tokens",
+}
+MIN_PRODUCTION_TOKEN_SECRET_BYTES = 32
+
 
 def _parse_int(name: str, default: int) -> int:
     value = os.getenv(name)
@@ -66,6 +77,22 @@ def _parse_optional_text(name: str) -> str | None:
         return None
     normalized = value.strip().lower()
     return None if normalized == "none" else normalized
+
+
+def _validate_production_credentials(app_password: str, configured_secret: str | None) -> str:
+    if app_password.strip() in INSECURE_EXAMPLE_PASSWORDS:
+        raise RuntimeError("APP_PASSWORD usa un valor de ejemplo inseguro para produccion.")
+    if configured_secret is None or not configured_secret.strip():
+        raise RuntimeError("APP_SECRET_KEY es obligatoria en produccion.")
+    if configured_secret.strip() in INSECURE_EXAMPLE_TOKEN_SECRETS:
+        raise RuntimeError("APP_SECRET_KEY usa un valor de ejemplo inseguro para produccion.")
+    if configured_secret == app_password:
+        raise RuntimeError("APP_SECRET_KEY debe ser distinta de APP_PASSWORD en produccion.")
+    if len(configured_secret.encode("utf-8")) < MIN_PRODUCTION_TOKEN_SECRET_BYTES:
+        raise RuntimeError(
+            f"APP_SECRET_KEY debe tener al menos {MIN_PRODUCTION_TOKEN_SECRET_BYTES} bytes en produccion."
+        )
+    return configured_secret
 
 
 @dataclass(frozen=True)
@@ -110,11 +137,14 @@ def get_settings() -> Settings:
         )
 
     configured_secret = os.getenv("APP_SECRET_KEY")
-    token_secret = (
-        configured_secret
-        if configured_secret is not None and configured_secret.strip()
-        else app_password
-    )
+    if is_production:
+        token_secret = _validate_production_credentials(app_password, configured_secret)
+    else:
+        token_secret = (
+            configured_secret
+            if configured_secret is not None and configured_secret.strip()
+            else app_password
+        )
 
     return Settings(
         app_password=app_password,
