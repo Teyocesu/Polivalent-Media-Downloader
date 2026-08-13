@@ -63,7 +63,7 @@ def test_app_password_is_required_in_production(monkeypatch):
     get_settings.cache_clear()
 
 
-def test_whitespace_password_is_rejected_and_blank_secret_falls_back(monkeypatch):
+def test_whitespace_password_and_blank_secret_are_rejected_in_production(monkeypatch):
     monkeypatch.setenv("ENVIRONMENT", "production")
     monkeypatch.setenv("APP_PASSWORD", "   ")
     monkeypatch.setenv("APP_SECRET_KEY", "   ")
@@ -73,7 +73,8 @@ def test_whitespace_password_is_rejected_and_blank_secret_falls_back(monkeypatch
 
     monkeypatch.setenv("APP_PASSWORD", "strong-production-password")
     get_settings.cache_clear()
-    assert get_settings().token_secret == "strong-production-password"
+    with pytest.raises(RuntimeError, match="APP_SECRET_KEY"):
+        get_settings()
 
     monkeypatch.setenv("ENVIRONMENT", "development")
     monkeypatch.setenv("APP_PASSWORD", "test-password")
